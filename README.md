@@ -13,8 +13,8 @@
   - **24 Anti-Thai-Creep DPO pairs** ([`data/sounadaconcept/dpo_v0.1.jsonl`](data/sounadaconcept/dpo_v0.1.jsonl))
   - **24 Native SFT + 1,191 Filtered `CC-BY-4.0` SFT + 1,747 Clean Lao Wiki (`CC-BY-SA-4.0`)** = **3,022 total v0.1 rows**
   - **60-row Native Reviewer CSV Kit** ([`data/sounadaconcept/SounadaConcept_Native_Review_Kit_v0.1.csv`](data/sounadaconcept/SounadaConcept_Native_Review_Kit_v0.1.csv))
-- [x] **Phase 4 — Google Colab Pilot Fine-Tune (`sail/Sailor2-8B-Chat`):** Ready-to-run, GPU-adaptive QLoRA SFT + DPO + Before/After Benchmark notebook ([`notebooks/SounadaConcept_Sailor2_8B_Colab.ipynb`](notebooks/SounadaConcept_Sailor2_8B_Colab.ipynb)).
-- [x] **Phase 5 — Hugging Face Release Package:** Parquet builder + Dataset Card ([`hf_release/SounadaConcept/README.md`](hf_release/SounadaConcept/README.md)) + 1-command publisher ([`pipeline/publish_to_hf.py`](pipeline/publish_to_hf.py)).
+- [x] **Phase 4 — Google Colab Pilot Fine-Tune (`sail/Sailor2-8B-Chat`):** Completed QLoRA SFT + Anti-Thai-Creep DPO run ([`notebooks/SounadaConcept_Sailor2_8B_Colab.ipynb`](notebooks/SounadaConcept_Sailor2_8B_Colab.ipynb)) — **Pure-Lao Score `82.44 → 88.02` (+5.58)**, **Pure-Lao Pass Rate `88.89% → 97.22%`**, **Thai-Creep Rate `11.11% → 2.78%` (-75% relative)**, **Direct Thai Script `2.78% → 0.00%`** ([before](evaluation/results/sailor2_8b_pilot_before.json), [after](evaluation/results/sailor2_8b_pilot_after.json)).
+- [x] **Phase 5 — Hugging Face Release:** Live at [**`pswong661/SounadaConcept`**](https://huggingface.co/datasets/pswong661/SounadaConcept) (`3,022` rows across 5 Parquet configs; Dataset Card [`hf_release/SounadaConcept/README.md`](hf_release/SounadaConcept/README.md), publisher [`pipeline/publish_to_hf.py`](pipeline/publish_to_hf.py)).
 
 ---
 

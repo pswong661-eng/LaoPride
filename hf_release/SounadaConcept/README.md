@@ -72,9 +72,26 @@ sft = load_dataset("pswong661/SounadaConcept", "sft_filtered", split="train")
 ## Automated Quality & Anti-Thai-Creep Pipeline Results (v0.1)
 
 All splits were processed through the open-source **LaoPride / SounadaConcept** pipeline (`https://github.com/pswong661-eng/LaoPride`):
+- **Native Lao Verification Status:** All `24 / 24` **`dpo`** and **`sft_native`** rows have been reviewed and verified by a native Lao speaker (`verified_by_native: true`, 15 approved + 9 native rewrites, 0 Thai-creep flags). The `36`-item **`benchmark`** split is currently in native review for v0.2.
 - **Lao Wikipedia (`corpus_wiki`, 2,000 raw → 1747 kept):** Removed **15,419 raw Thai script characters** across 72 articles, plus Thai orthography calques (`ສັມພັນ`, `ສັມພາດ`, `ສັມມະນາ`), duplicates, and spam. Average Lao script ratio: **96.37%**.
 - **Filtered SFT (`sft_filtered`, 2,000 raw → 1191 kept):** Removed **663 synthetic continuation splits**, **215 mid-syllable Lao cutoffs**, **168 too-short rows**, and Thai-creep rows. Average Lao script ratio: **95.28%**.
 - **Gold Benchmark Self-Test:** **100% Pure-Lao Pass Rate**, **0.0% Thai-Creep Rate**, **99.95% avg Lao script ratio**.
+
+## Pilot Fine-Tuning Proof (`sail/Sailor2-8B-Chat` on Google Colab)
+
+Fine-tuning [`sail/Sailor2-8B-Chat`](https://huggingface.co/sail/Sailor2-8B-Chat) with 4-bit QLoRA **SFT + Anti-Thai-Creep DPO** on **SounadaConcept** achieved a **75% relative reduction in Thai-language creep** and **eliminated direct Thai script leakage** on the 36-item LaoPure Benchmark:
+
+| Metric | Base `Sailor2-8B-Chat` | `+ SounadaConcept (SFT+DPO)` | Change |
+| :--- | ---: | ---: | ---: |
+| **SounadaConcept Pure-Lao Score (0–100)** | 82.44 | **88.02** | **+5.58** |
+| **Pure-Lao Pass Rate** | 88.89% (32/36) | **97.22% (35/36)** | **+8.33%** |
+| **Thai-Creep Rate** *(lower is better)* | 11.11% (4/36) | **2.78% (1/36)** | **-75% relative** |
+| **Direct Thai Script Rate** *(lower is better)* | 2.78% (3 Thai chars) | **0.00% (0 Thai chars)** | **Eliminated** |
+| **Avg Lao Script Ratio** | 95.02% | **98.95%** | **+3.93%** |
+
+Notable qualitative fixes:
+- Eliminated Thai **`ສົງການ`** (*Songkran*) creep on Lao New Year prompts → natural **`ບຸນປີໃໝ່ລາວ`**.
+- Eliminated mid-word Thai script leakage (`ຍ່ອຍສลายໄດ້` → pure Lao script).
 
 ## Citation
 
