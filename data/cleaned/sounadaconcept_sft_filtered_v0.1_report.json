@@ -1,0 +1,39 @@
+{
+  "dataset_name": "SounadaConcept",
+  "source": "AOYPSK/lao_pairs_final:default",
+  "license": "CC-BY-4.0",
+  "total_input_rows": 2000,
+  "kept_rows": 1191,
+  "rejected_rows": 809,
+  "keep_rate": 0.5955,
+  "avg_lao_script_ratio_kept": 0.9528,
+  "avg_char_length_kept": 654.1,
+  "elapsed_seconds": 7.334,
+  "rows_per_second": 272.7,
+  "parquet_written": true,
+  "rejection_breakdown": {
+    "synthetic_continuation": 663,
+    "mid_syllable_cutoff": 215,
+    "too_short": 168,
+    "low_lao_ratio": 67,
+    "thai_creep": 11,
+    "repeated_char_spam": 5
+  },
+  "top_thai_creep_triggers": {
+    "thai_vocab:ທຳງານ": 5,
+    "thai_vocab:ສະຫວັດດີ": 5,
+    "thai_calque:ສັມພັນ": 2,
+    "thai_vocab:ເຄືອຢາດ": 1,
+    "thai_vocab:ໂຮງພະຍາບານ": 1,
+    "thai_particle:ຄຣັບ": 1
+  },
+  "thresholds": {
+    "min_chars": 30,
+    "max_chars": 20000,
+    "min_lao_ratio": 0.65,
+    "max_thai_chars": 0,
+    "max_creep_score": 2.0,
+    "exclude_synthetic_continuations": true
+  },
+  "output_path": "data/cleaned/sounadaconcept_sft_filtered_v0.1.jsonl"
+}

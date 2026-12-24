@@ -122,5 +122,47 @@ class TestEndToEndPipeline(unittest.TestCase):
             self.assertEqual(cleaned_lines[0]["id"], "1")
 
 
+class TestPhase3To5Smoke(unittest.TestCase):
+    def test_benchmark_scorer_distinguishes_pure_vs_crept(self) -> None:
+        from evaluation.score_benchmark import score_predictions
+
+        root = Path(__file__).resolve().parent.parent
+        bench_path = root / "data/sounadaconcept/benchmark_v0.1.jsonl"
+        bench = [json.loads(line) for line in bench_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+        pure_preds = {r["id"]: r["reference_answer"] for r in bench}
+        pure_res = score_predictions(bench, pure_preds, model_name="pure_ref")
+        self.assertEqual(pure_res["thai_creep_rate"], 0.0)
+        self.assertEqual(pure_res["pure_lao_pass_rate"], 1.0)
+        self.assertGreaterEqual(pure_res["sounada_pure_lao_score"], 95.0)
+
+        crept_preds = {r["id"]: "ສະຫວັດດີຄຣັບ ອາຫານອະຫຼ່ອຍມາກໆ ຂອບຄຸນນະຄັບ!" for r in bench}
+        crept_res = score_predictions(bench, crept_preds, model_name="crept_dummy")
+        self.assertEqual(crept_res["thai_creep_rate"], 1.0)
+        self.assertEqual(crept_res["pure_lao_pass_rate"], 0.0)
+        self.assertLess(crept_res["sounada_pure_lao_score"], 20.0)
+
+    def test_colab_notebook_valid_json_and_python_syntax(self) -> None:
+        import ast
+
+        root = Path(__file__).resolve().parent.parent
+        nb_path = root / "notebooks/SounadaConcept_Sailor2_8B_Colab.ipynb"
+        nb = json.loads(nb_path.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(nb.get("cells", [])), 8)
+        for cell in nb["cells"]:
+            if cell["cell_type"] == "code":
+                py_lines = [line for line in cell["source"] if not line.lstrip().startswith(("!", "%"))]
+                ast.parse("".join(py_lines))
+
+    def test_hf_release_card_and_manifest_exist(self) -> None:
+        root = Path(__file__).resolve().parent.parent
+        card = (root / "hf_release/SounadaConcept/README.md").read_text(encoding="utf-8")
+        self.assertIn("pretty_name: SounadaConcept", card)
+        self.assertIn("license: cc-by-4.0", card)
+        manifest = json.loads((root / "hf_release/SounadaConcept/release_manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["dataset_name"], "SounadaConcept")
+        self.assertGreaterEqual(manifest["total_rows"], 1000)
+
+
 if __name__ == "__main__":
     unittest.main()

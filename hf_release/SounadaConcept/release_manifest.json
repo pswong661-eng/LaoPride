@@ -1,0 +1,13 @@
+{
+  "dataset_name": "SounadaConcept",
+  "version": "0.1.0",
+  "release_dir": "/home/antigravity/pswong661-eng/LaoPride/hf_release/SounadaConcept",
+  "total_rows": 3022,
+  "configs": {
+    "sft_native": 24,
+    "sft_filtered": 1191,
+    "dpo": 24,
+    "benchmark": 36,
+    "corpus_wiki": 1747
+  }
+}

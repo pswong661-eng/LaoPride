@@ -1,0 +1,45 @@
+{
+  "dataset_name": "SounadaConcept",
+  "source": "wikimedia/wikipedia:20231101.lo",
+  "license": "CC-BY-SA-4.0",
+  "total_input_rows": 2000,
+  "kept_rows": 1747,
+  "rejected_rows": 253,
+  "keep_rate": 0.8735,
+  "avg_lao_script_ratio_kept": 0.9637,
+  "avg_char_length_kept": 937.2,
+  "elapsed_seconds": 12.338,
+  "rows_per_second": 162.1,
+  "parquet_written": true,
+  "rejection_breakdown": {
+    "low_lao_ratio": 158,
+    "thai_creep": 80,
+    "thai_script": 72,
+    "too_long": 11,
+    "duplicate": 11,
+    "repeated_char_spam": 9,
+    "too_short": 6,
+    "mid_syllable_cutoff": 3,
+    "excessive_urls": 2
+  },
+  "top_thai_creep_triggers": {
+    "thai_script:[U+0E00-U+0E7F]": 15419,
+    "thai_calque:ສັມພັນ": 20,
+    "thai_vocab:ໂຮງພະຍາບານ": 4,
+    "thai_vocab:ທຳງານ": 3,
+    "thai_vocab:ສວັດດີ": 3,
+    "thai_vocab:ສະຫວັດດີ": 3,
+    "thai_calque:ສັມພາດ": 1,
+    "thai_calque:ສັມມະນາ": 1,
+    "thai_vocab:ຢ່າງໄຣ": 1
+  },
+  "thresholds": {
+    "min_chars": 30,
+    "max_chars": 20000,
+    "min_lao_ratio": 0.65,
+    "max_thai_chars": 0,
+    "max_creep_score": 2.0,
+    "exclude_synthetic_continuations": false
+  },
+  "output_path": "data/cleaned/sounadaconcept_corpus_wiki_v0.1.jsonl"
+}
