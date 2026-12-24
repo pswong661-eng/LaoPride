@@ -36,8 +36,9 @@ export HF_TOKEN="hf_..."
 python3 -m pipeline.publish_to_hf --repo-id "pswong661/SounadaConcept"
 ```
 
-## License
+## License & Governance Rules
 
 - Code: **Apache-2.0**
-- `SounadaConcept` original splits (`dpo`, `benchmark`, `sft_native`, `sft_filtered`): **CC-BY-4.0**
-- `SounadaConcept` Wikipedia corpus split (`corpus_wiki`): **CC-BY-SA-4.0**
+- `SounadaConcept` main repo ([`pswong661/SounadaConcept`](https://huggingface.co/datasets/pswong661/SounadaConcept)): **100% pure `CC-BY-4.0`**
+- `SounadaConcept-Wiki` companion repo ([`pswong661/SounadaConcept-Wiki`](https://huggingface.co/datasets/pswong661/SounadaConcept-Wiki)): **`CC-BY-SA-4.0`**
+- Permanent licensing, Sailor2 Apache-2.0 attribution, and native-verification rules: [`docs/LICENSE_AND_ATTRIBUTION_RULES.md`](docs/LICENSE_AND_ATTRIBUTION_RULES.md)
