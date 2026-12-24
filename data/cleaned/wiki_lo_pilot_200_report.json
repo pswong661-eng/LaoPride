@@ -1,0 +1,30 @@
+{
+  "source": "wikimedia/wikipedia:20231101.lo",
+  "license": "CC-BY-SA-4.0",
+  "total_input_rows": 200,
+  "kept_rows": 183,
+  "rejected_rows": 17,
+  "keep_rate": 0.915,
+  "avg_lao_script_ratio_kept": 0.9552,
+  "avg_char_length_kept": 1039.6,
+  "rejection_breakdown": {
+    "low_lao_ratio": 9,
+    "thai_creep": 5,
+    "thai_script": 3,
+    "too_long": 1,
+    "repeated_char_spam": 1,
+    "too_short": 1
+  },
+  "top_thai_creep_triggers": {
+    "thai_script:[U+0E00-U+0E7F]": 39,
+    "thai_vocab:ທຳງານ": 2
+  },
+  "thresholds": {
+    "min_chars": 30,
+    "max_chars": 20000,
+    "min_lao_ratio": 0.65,
+    "max_thai_chars": 0,
+    "max_creep_score": 2.0
+  },
+  "output_path": "data/cleaned/wiki_lo_pilot_200.jsonl"
+}

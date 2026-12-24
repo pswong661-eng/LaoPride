@@ -10,3 +10,8 @@ Thumbs.db
 *.p12
 dist/
 .next/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/cleaned/*.jsonl
+data/cleaned/*.parquet

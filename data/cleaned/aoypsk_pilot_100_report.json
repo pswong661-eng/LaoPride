@@ -1,0 +1,28 @@
+{
+  "source": "AOYPSK/lao_pairs_final:default",
+  "license": "CC-BY-4.0",
+  "total_input_rows": 100,
+  "kept_rows": 82,
+  "rejected_rows": 18,
+  "keep_rate": 0.82,
+  "avg_lao_script_ratio_kept": 0.9613,
+  "avg_char_length_kept": 614.0,
+  "rejection_breakdown": {
+    "mid_syllable_cutoff": 10,
+    "too_short": 6,
+    "low_lao_ratio": 3,
+    "thai_creep": 1
+  },
+  "top_thai_creep_triggers": {
+    "thai_calque:ສັມພັນ": 1,
+    "thai_vocab:ເຄືອຢາດ": 1
+  },
+  "thresholds": {
+    "min_chars": 30,
+    "max_chars": 20000,
+    "min_lao_ratio": 0.65,
+    "max_thai_chars": 0,
+    "max_creep_score": 2.0
+  },
+  "output_path": "data/cleaned/aoypsk_pilot_100.jsonl"
+}
