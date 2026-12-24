@@ -146,13 +146,13 @@ To maximize adoption by both open-source and commercial AI labs, `CC-BY-4.0` spl
 from datasets import load_dataset
 
 # Load Anti-Thai-Creep DPO preference pairs
-dpo = load_dataset("<YOUR_HF_USERNAME>/SounadaConcept", "dpo", split="train")
+dpo = load_dataset("pswong661/SounadaConcept", "dpo", split="train")
 
 # Load Gold LaoPure Evaluation Benchmark
-bench = load_dataset("<YOUR_HF_USERNAME>/SounadaConcept", "benchmark", split="test")
+bench = load_dataset("pswong661/SounadaConcept", "benchmark", split="test")
 
 # Load Cleaned SFT Chat Pairs
-sft = load_dataset("<YOUR_HF_USERNAME>/SounadaConcept", "sft_filtered", split="train")
+sft = load_dataset("pswong661/SounadaConcept", "sft_filtered", split="train")
 ```
 
 ## Automated Quality & Anti-Thai-Creep Pipeline Results (v0.1)

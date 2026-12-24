@@ -59,8 +59,8 @@ from pathlib import Path
 # --- User Config ---
 MODEL_ID = "sail/Sailor2-8B-Chat"  # Swap to "sail/Sailor2-1B-Chat" for a 5-min smoke test
 REPO_URL = "https://github.com/pswong661-eng/LaoPride.git"
-HF_DATASET_REPO = ""  # Optional: e.g. "your-hf-username/SounadaConcept"
-HF_MODEL_REPO = ""    # Optional: e.g. "your-hf-username/Sailor2-8B-SounadaConcept-LoRA"
+HF_DATASET_REPO = "pswong661/SounadaConcept"
+HF_MODEL_REPO = "pswong661/Sailor2-8B-SounadaConcept-LoRA"
 INCLUDE_AOYPSK_FILTERED_SFT = True
 AOYPSK_MAX_ROWS = 1000
 SFT_EPOCHS = 2

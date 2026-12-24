@@ -33,7 +33,7 @@ python3 -m pipeline.build_hf_release
 
 # 4. Publish SounadaConcept to Hugging Face Hub (requires HF_TOKEN write token)
 export HF_TOKEN="hf_..."
-python3 -m pipeline.publish_to_hf --repo-id "<your-hf-username>/SounadaConcept"
+python3 -m pipeline.publish_to_hf --repo-id "pswong661/SounadaConcept"
 ```
 
 ## License
