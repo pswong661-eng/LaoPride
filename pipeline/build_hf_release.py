@@ -1,17 +1,19 @@
-"""Build the Phase 5 Hugging Face Hub release package for SounadaConcept.
+"""Build Phase 5 Hugging Face Hub release packages cleanly separated by license:
 
-Generates Parquet configs cleanly separated by license:
-- sft_native (CC-BY-4.0)
-- sft_filtered (CC-BY-4.0, derived from AOYPSK/lao_pairs_final with mid-syllable/synthetic-split/Thai-creep filtering)
-- dpo (CC-BY-4.0, Anti-Thai-Creep preference pairs)
-- benchmark (CC-BY-4.0, LaoPure Gold Benchmark)
-- corpus_wiki (CC-BY-SA-4.0, cleaned Lao Wikipedia)
-Plus a complete Hugging Face Dataset Card (README.md) with valid YAML configs.
+1. hf_release/SounadaConcept (100% pure CC-BY-4.0):
+   - dpo (Anti-Thai-Creep preference pairs, native-verified)
+   - benchmark (LaoPure Gold Benchmark)
+   - sft_native (Pure native Lao chat pairs, native-verified)
+   - sft_filtered (Cleaned Lao SFT derived from AOYPSK/lao_pairs_final, CC-BY-4.0)
+
+2. hf_release/SounadaConcept-Wiki (CC-BY-SA-4.0 companion repo):
+   - corpus_wiki (Cleaned Lao Wikipedia, 0 Thai script chars)
 """
 
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +22,7 @@ import pyarrow.parquet as pq
 
 ROOT = Path(__file__).resolve().parent.parent
 RELEASE_DIR = ROOT / "hf_release" / "SounadaConcept"
+WIKI_RELEASE_DIR = ROOT / "hf_release" / "SounadaConcept-Wiki"
 
 
 def _load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -31,7 +34,6 @@ def _write_parquet(rows: list[dict[str, Any]], out_path: Path) -> int:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     table = pa.Table.from_pylist(rows)
     pq.write_table(table, out_path, compression="snappy")
-    # Verify readable round-trip
     read_back = pq.read_table(out_path)
     assert read_back.num_rows == len(rows), f"Parquet row mismatch in {out_path}"
     return read_back.num_rows
@@ -39,16 +41,21 @@ def _write_parquet(rows: list[dict[str, Any]], out_path: Path) -> int:
 
 def build_release() -> dict[str, Any]:
     RELEASE_DIR.mkdir(parents=True, exist_ok=True)
+    WIKI_RELEASE_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Ensure no leftover CC-BY-SA corpus_wiki files remain inside pure CC-BY-4.0 SounadaConcept
+    stale_wiki_dir = RELEASE_DIR / "data" / "corpus_wiki"
+    if stale_wiki_dir.exists():
+        shutil.rmtree(stale_wiki_dir)
 
     counts: dict[str, int] = {}
 
-    # 1. sft_native (CC-BY-4.0)
+    # --- Pure CC-BY-4.0 Repo: SounadaConcept ---
     sft_native = _load_jsonl(ROOT / "data/sounadaconcept/sft_native_v0.1.jsonl")
     counts["sft_native"] = _write_parquet(
         sft_native, RELEASE_DIR / "data/sft_native/train-00000-of-00001.parquet"
     )
 
-    # 2. sft_filtered (CC-BY-4.0)
     sft_filtered_raw = _load_jsonl(ROOT / "data/cleaned/sounadaconcept_sft_filtered_v0.1.jsonl")
     sft_filtered = [
         {
@@ -66,22 +73,14 @@ def build_release() -> dict[str, Any]:
         sft_filtered, RELEASE_DIR / "data/sft_filtered/train-00000-of-00001.parquet"
     )
 
-    # 3. dpo (CC-BY-4.0)
     dpo_rows = _load_jsonl(ROOT / "data/sounadaconcept/dpo_v0.1.jsonl")
     counts["dpo"] = _write_parquet(
         dpo_rows, RELEASE_DIR / "data/dpo/train-00000-of-00001.parquet"
     )
 
-    # 4. benchmark (CC-BY-4.0)
     bench_rows = _load_jsonl(ROOT / "data/sounadaconcept/benchmark_v0.1.jsonl")
     counts["benchmark"] = _write_parquet(
         bench_rows, RELEASE_DIR / "data/benchmark/test-00000-of-00001.parquet"
-    )
-
-    # 5. corpus_wiki (CC-BY-SA-4.0)
-    wiki_rows = _load_jsonl(ROOT / "data/cleaned/sounadaconcept_corpus_wiki_v0.1.jsonl")
-    counts["corpus_wiki"] = _write_parquet(
-        wiki_rows, RELEASE_DIR / "data/corpus_wiki/train-00000-of-00001.parquet"
     )
 
     dataset_card = f"""---
@@ -118,27 +117,22 @@ configs:
     data_files:
       - split: train
         path: data/sft_filtered/train-*.parquet
-  - config_name: corpus_wiki
-    data_files:
-      - split: train
-        path: data/corpus_wiki/train-*.parquet
 ---
 
 # SounadaConcept — Native Lao Language Dataset & Anti-Thai-Creep Benchmark (v0.1)
 
-**SounadaConcept** is an open Lao language dataset and evaluation benchmark designed to eliminate **Thai-language creep** (Thai script mixing, transliterated Thai polite particles, Thai vocabulary substitutions, and Thai orthography calques) in frontier and open-weight LLMs (GPT, Claude, Gemini, Grok, Sailor2, Qwen, Gemma).
+**SounadaConcept** is a **100% `CC-BY-4.0`** open Lao language dataset and evaluation benchmark designed to eliminate **Thai-language creep** (Thai script mixing, transliterated Thai polite particles, Thai vocabulary substitutions, and Thai orthography calques) in frontier and open-weight LLMs (GPT, Claude, Gemini, Grok, Sailor2, Qwen, Gemma).
 
-## Dataset Configs & License Separation
+> **Strict License Hygiene:** Every file in this repository is strictly **`CC-BY-4.0`** (zero ShareAlike / `CC-BY-SA` data). Our cleaned Lao Wikipedia pre-training corpus (`CC-BY-SA-4.0`) is published separately in [`pswong661/SounadaConcept-Wiki`](https://huggingface.co/datasets/pswong661/SounadaConcept-Wiki).
 
-To maximize adoption by both open-source and commercial AI labs, `CC-BY-4.0` splits are strictly separated from `CC-BY-SA-4.0` Wikipedia splits:
+## Dataset Configs (100% `CC-BY-4.0`)
 
 | Config | Split | Rows | License | Purpose |
 | :--- | :--- | ---: | :--- | :--- |
-| `dpo` | `train` | {counts['dpo']} | `CC-BY-4.0` | Anti-Thai-Creep preference pairs (`prompt`, `chosen`, `rejected`) |
+| `dpo` | `train` | {counts['dpo']} | `CC-BY-4.0` | Anti-Thai-Creep preference pairs (`prompt`, `chosen`, `rejected`) — **100% native-verified** |
 | `benchmark` | `test` | {counts['benchmark']} | `CC-BY-4.0` | Gold LaoPure Evaluation Benchmark (6 categories; never use in training) |
-| `sft_native` | `train` | {counts['sft_native']} | `CC-BY-4.0` | Pure native Lao chat pairs (`messages` format) |
-| `sft_filtered` | `train` | {counts['sft_filtered']} | `CC-BY-4.0` | Cleaned Lao SFT derived from `AOYPSK/lao_pairs_final` (mid-syllable cutoffs, synthetic splits, and Thai creep removed) |
-| `corpus_wiki` | `train` | {counts['corpus_wiki']} | `CC-BY-SA-4.0` | Cleaned Lao Wikipedia (`wikimedia/wikipedia:20231101.lo`, 0 Thai script chars, 96.37% avg Lao script ratio) |
+| `sft_native` | `train` | {counts['sft_native']} | `CC-BY-4.0` | Pure native Lao chat pairs (`messages` format) — **100% native-verified** |
+| `sft_filtered` | `train` | {counts['sft_filtered']} | `CC-BY-4.0` | Cleaned Lao SFT derived from `AOYPSK/lao_pairs_final` (`CC-BY-4.0`; mid-syllable cutoffs, synthetic splits, and Thai creep removed) |
 
 ## Quick Usage
 
@@ -159,7 +153,6 @@ sft = load_dataset("pswong661/SounadaConcept", "sft_filtered", split="train")
 
 All splits were processed through the open-source **LaoPride / SounadaConcept** pipeline (`https://github.com/pswong661-eng/LaoPride`):
 - **Native Lao Verification Status:** All `24 / 24` **`dpo`** and **`sft_native`** rows have been reviewed and verified by a native Lao speaker (`verified_by_native: true`, 15 approved + 9 native rewrites, 0 Thai-creep flags). The `36`-item **`benchmark`** split is currently in native review for v0.2.
-- **Lao Wikipedia (`corpus_wiki`, 2,000 raw → {counts['corpus_wiki']} kept):** Removed **15,419 raw Thai script characters** across 72 articles, plus Thai orthography calques (`ສັມພັນ`, `ສັມພາດ`, `ສັມມະນາ`), duplicates, and spam. Average Lao script ratio: **96.37%**.
 - **Filtered SFT (`sft_filtered`, 2,000 raw → {counts['sft_filtered']} kept):** Removed **663 synthetic continuation splits**, **215 mid-syllable Lao cutoffs**, **168 too-short rows**, and Thai-creep rows. Average Lao script ratio: **95.28%**.
 - **Gold Benchmark Self-Test:** **100% Pure-Lao Pass Rate**, **0.0% Thai-Creep Rate**, **99.95% avg Lao script ratio**.
 
@@ -179,6 +172,9 @@ Notable qualitative fixes:
 - Eliminated Thai **`ສົງການ`** (*Songkran*) creep on Lao New Year prompts → natural **`ບຸນປີໃໝ່ລາວ`**.
 - Eliminated mid-word Thai script leakage (`ຍ່ອຍສลายໄດ້` → pure Lao script).
 
+## Companion Corpus (`CC-BY-SA-4.0`)
+- Cleaned Lao Wikipedia (`1,747` articles, 0 Thai script chars, 96.37% avg Lao ratio): [`pswong661/SounadaConcept-Wiki`](https://huggingface.co/datasets/pswong661/SounadaConcept-Wiki)
+
 ## Citation
 
 ```bibtex
@@ -195,6 +191,7 @@ Notable qualitative fixes:
     manifest = {
         "dataset_name": "SounadaConcept",
         "version": "0.1.0",
+        "license": "CC-BY-4.0",
         "release_dir": str(RELEASE_DIR),
         "total_rows": sum(counts.values()),
         "configs": counts,
@@ -202,7 +199,65 @@ Notable qualitative fixes:
     (RELEASE_DIR / "release_manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    return manifest
+
+    # --- Companion CC-BY-SA-4.0 Repo: SounadaConcept-Wiki ---
+    wiki_rows = _load_jsonl(ROOT / "data/cleaned/sounadaconcept_corpus_wiki_v0.1.jsonl")
+    wiki_count = _write_parquet(
+        wiki_rows, WIKI_RELEASE_DIR / "data/corpus_wiki/train-00000-of-00001.parquet"
+    )
+
+    wiki_card = f"""---
+pretty_name: SounadaConcept-Wiki
+language:
+  - lo
+license: cc-by-sa-4.0
+task_categories:
+  - text-generation
+tags:
+  - lao
+  - wikipedia
+  - southeast-asia
+  - anti-thai-creep
+  - low-resource
+configs:
+  - config_name: corpus_wiki
+    data_files:
+      - split: train
+        path: data/corpus_wiki/train-*.parquet
+---
+
+# SounadaConcept-Wiki — Cleaned Lao Wikipedia Corpus (`CC-BY-SA-4.0`)
+
+Companion pre-training corpus to [**`pswong661/SounadaConcept`**](https://huggingface.co/datasets/pswong661/SounadaConcept) (which is kept 100% pure `CC-BY-4.0` for maximum commercial-lab compatibility).
+
+## Cleaning Summary (`wikimedia/wikipedia:20231101.lo`)
+- **Rows:** `{wiki_count}` cleaned articles (from 2,000 raw Lao Wikipedia articles)
+- **Removed:** **15,419 raw Thai script characters** across 72 articles, plus Thai orthography calques (`ສັມພັນ`, `ສັມພາດ`, `ສັມມະນາ`), duplicates, mid-syllable cutoffs, and spam
+- **Quality:** **96.37% average Lao script ratio**, **0 Thai script characters**
+
+## Quick Usage
+
+```python
+from datasets import load_dataset
+
+wiki = load_dataset("pswong661/SounadaConcept-Wiki", "corpus_wiki", split="train")
+```
+"""
+    (WIKI_RELEASE_DIR / "README.md").write_text(wiki_card, encoding="utf-8")
+
+    wiki_manifest = {
+        "dataset_name": "SounadaConcept-Wiki",
+        "version": "0.1.0",
+        "license": "CC-BY-SA-4.0",
+        "release_dir": str(WIKI_RELEASE_DIR),
+        "total_rows": wiki_count,
+        "configs": {"corpus_wiki": wiki_count},
+    }
+    (WIKI_RELEASE_DIR / "release_manifest.json").write_text(
+        json.dumps(wiki_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+    return {"main_cc_by_4_0": manifest, "wiki_cc_by_sa_4_0": wiki_manifest}
 
 
 if __name__ == "__main__":

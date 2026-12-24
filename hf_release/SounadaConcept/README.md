@@ -32,27 +32,22 @@ configs:
     data_files:
       - split: train
         path: data/sft_filtered/train-*.parquet
-  - config_name: corpus_wiki
-    data_files:
-      - split: train
-        path: data/corpus_wiki/train-*.parquet
 ---
 
 # SounadaConcept — Native Lao Language Dataset & Anti-Thai-Creep Benchmark (v0.1)
 
-**SounadaConcept** is an open Lao language dataset and evaluation benchmark designed to eliminate **Thai-language creep** (Thai script mixing, transliterated Thai polite particles, Thai vocabulary substitutions, and Thai orthography calques) in frontier and open-weight LLMs (GPT, Claude, Gemini, Grok, Sailor2, Qwen, Gemma).
+**SounadaConcept** is a **100% `CC-BY-4.0`** open Lao language dataset and evaluation benchmark designed to eliminate **Thai-language creep** (Thai script mixing, transliterated Thai polite particles, Thai vocabulary substitutions, and Thai orthography calques) in frontier and open-weight LLMs (GPT, Claude, Gemini, Grok, Sailor2, Qwen, Gemma).
 
-## Dataset Configs & License Separation
+> **Strict License Hygiene:** Every file in this repository is strictly **`CC-BY-4.0`** (zero ShareAlike / `CC-BY-SA` data). Our cleaned Lao Wikipedia pre-training corpus (`CC-BY-SA-4.0`) is published separately in [`pswong661/SounadaConcept-Wiki`](https://huggingface.co/datasets/pswong661/SounadaConcept-Wiki).
 
-To maximize adoption by both open-source and commercial AI labs, `CC-BY-4.0` splits are strictly separated from `CC-BY-SA-4.0` Wikipedia splits:
+## Dataset Configs (100% `CC-BY-4.0`)
 
 | Config | Split | Rows | License | Purpose |
 | :--- | :--- | ---: | :--- | :--- |
-| `dpo` | `train` | 24 | `CC-BY-4.0` | Anti-Thai-Creep preference pairs (`prompt`, `chosen`, `rejected`) |
+| `dpo` | `train` | 24 | `CC-BY-4.0` | Anti-Thai-Creep preference pairs (`prompt`, `chosen`, `rejected`) — **100% native-verified** |
 | `benchmark` | `test` | 36 | `CC-BY-4.0` | Gold LaoPure Evaluation Benchmark (6 categories; never use in training) |
-| `sft_native` | `train` | 24 | `CC-BY-4.0` | Pure native Lao chat pairs (`messages` format) |
-| `sft_filtered` | `train` | 1191 | `CC-BY-4.0` | Cleaned Lao SFT derived from `AOYPSK/lao_pairs_final` (mid-syllable cutoffs, synthetic splits, and Thai creep removed) |
-| `corpus_wiki` | `train` | 1747 | `CC-BY-SA-4.0` | Cleaned Lao Wikipedia (`wikimedia/wikipedia:20231101.lo`, 0 Thai script chars, 96.37% avg Lao script ratio) |
+| `sft_native` | `train` | 24 | `CC-BY-4.0` | Pure native Lao chat pairs (`messages` format) — **100% native-verified** |
+| `sft_filtered` | `train` | 1191 | `CC-BY-4.0` | Cleaned Lao SFT derived from `AOYPSK/lao_pairs_final` (`CC-BY-4.0`; mid-syllable cutoffs, synthetic splits, and Thai creep removed) |
 
 ## Quick Usage
 
@@ -73,7 +68,6 @@ sft = load_dataset("pswong661/SounadaConcept", "sft_filtered", split="train")
 
 All splits were processed through the open-source **LaoPride / SounadaConcept** pipeline (`https://github.com/pswong661-eng/LaoPride`):
 - **Native Lao Verification Status:** All `24 / 24` **`dpo`** and **`sft_native`** rows have been reviewed and verified by a native Lao speaker (`verified_by_native: true`, 15 approved + 9 native rewrites, 0 Thai-creep flags). The `36`-item **`benchmark`** split is currently in native review for v0.2.
-- **Lao Wikipedia (`corpus_wiki`, 2,000 raw → 1747 kept):** Removed **15,419 raw Thai script characters** across 72 articles, plus Thai orthography calques (`ສັມພັນ`, `ສັມພາດ`, `ສັມມະນາ`), duplicates, and spam. Average Lao script ratio: **96.37%**.
 - **Filtered SFT (`sft_filtered`, 2,000 raw → 1191 kept):** Removed **663 synthetic continuation splits**, **215 mid-syllable Lao cutoffs**, **168 too-short rows**, and Thai-creep rows. Average Lao script ratio: **95.28%**.
 - **Gold Benchmark Self-Test:** **100% Pure-Lao Pass Rate**, **0.0% Thai-Creep Rate**, **99.95% avg Lao script ratio**.
 
@@ -92,6 +86,9 @@ Fine-tuning [`sail/Sailor2-8B-Chat`](https://huggingface.co/sail/Sailor2-8B-Chat
 Notable qualitative fixes:
 - Eliminated Thai **`ສົງການ`** (*Songkran*) creep on Lao New Year prompts → natural **`ບຸນປີໃໝ່ລາວ`**.
 - Eliminated mid-word Thai script leakage (`ຍ່ອຍສลายໄດ້` → pure Lao script).
+
+## Companion Corpus (`CC-BY-SA-4.0`)
+- Cleaned Lao Wikipedia (`1,747` articles, 0 Thai script chars, 96.37% avg Lao ratio): [`pswong661/SounadaConcept-Wiki`](https://huggingface.co/datasets/pswong661/SounadaConcept-Wiki)
 
 ## Citation
 

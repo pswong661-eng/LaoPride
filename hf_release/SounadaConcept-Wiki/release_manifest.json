@@ -1,0 +1,10 @@
+{
+  "dataset_name": "SounadaConcept-Wiki",
+  "version": "0.1.0",
+  "license": "CC-BY-SA-4.0",
+  "release_dir": "/home/antigravity/pswong661-eng/LaoPride/hf_release/SounadaConcept-Wiki",
+  "total_rows": 1747,
+  "configs": {
+    "corpus_wiki": 1747
+  }
+}

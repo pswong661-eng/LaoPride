@@ -16,6 +16,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repo-id", type=str, required=True, help="Target HF dataset repo ID, e.g. username/SounadaConcept")
     parser.add_argument("--release-dir", type=Path, default=DEFAULT_RELEASE_DIR)
     parser.add_argument("--private", action="store_true", help="Create as private dataset repo")
+    parser.add_argument(
+        "--delete-patterns",
+        nargs="*",
+        default=None,
+        help="Optional glob patterns to delete from the remote HF repo during upload",
+    )
     args = parser.parse_args(argv)
 
     token = os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN")
@@ -39,7 +45,8 @@ def main(argv: list[str] | None = None) -> int:
         folder_path=str(args.release_dir),
         repo_id=args.repo_id,
         repo_type="dataset",
-        commit_message="Publish SounadaConcept v0.1 dataset & Anti-Thai-Creep benchmark",
+        delete_patterns=args.delete_patterns,
+        commit_message="Update SounadaConcept release (strict license separation)",
     )
     print(f"Published successfully: https://huggingface.co/datasets/{args.repo_id}")
     return 0
