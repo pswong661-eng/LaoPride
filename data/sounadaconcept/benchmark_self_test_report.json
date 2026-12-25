@@ -2,12 +2,12 @@
   "dataset": "SounadaConcept",
   "model": "reference_gold_self_test",
   "evaluated_items": 36,
-  "sounada_pure_lao_score": 99.65,
+  "sounada_pure_lao_score": 97.56,
   "pure_lao_pass_rate": 1.0,
   "thai_creep_rate": 0.0,
   "direct_thai_script_rate": 0.0,
   "must_avoid_violation_rate": 0.0,
-  "avg_expected_lao_term_recall": 0.9861,
+  "avg_expected_lao_term_recall": 0.9028,
   "avg_lao_script_ratio": 0.9995,
   "per_category": {
     "everyday_chat": {
@@ -63,7 +63,7 @@
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 1.0
+      "expected_term_recall": 0.6667
     },
     {
       "id": "sounada_bench_0003",
@@ -74,7 +74,7 @@
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 1.0
+      "expected_term_recall": 0.5
     },
     {
       "id": "sounada_bench_0004",
@@ -140,7 +140,7 @@
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 1.0
+      "expected_term_recall": 0.6667
     },
     {
       "id": "sounada_bench_0010",
@@ -305,7 +305,7 @@
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 1.0
+      "expected_term_recall": 0.0
     },
     {
       "id": "sounada_bench_0025",
@@ -327,7 +327,7 @@
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 1.0
+      "expected_term_recall": 0.6667
     },
     {
       "id": "sounada_bench_0027",
@@ -360,7 +360,7 @@
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 1.0
+      "expected_term_recall": 0.5
     },
     {
       "id": "sounada_bench_0030",
