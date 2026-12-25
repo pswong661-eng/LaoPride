@@ -41,3 +41,8 @@ python3 -m pipeline.publish_to_hf --repo-id "pswong661/SounadaConcept"
 - `SounadaConcept` main repo ([`pswong661/SounadaConcept`](https://huggingface.co/datasets/pswong661/SounadaConcept)): **100% pure `CC-BY-4.0`**
 - `SounadaConcept-Wiki` companion repo ([`pswong661/SounadaConcept-Wiki`](https://huggingface.co/datasets/pswong661/SounadaConcept-Wiki)): **`CC-BY-SA-4.0`**
 - Permanent licensing, Sailor2 Apache-2.0 attribution, and native-verification rules: [`docs/LICENSE_AND_ATTRIBUTION_RULES.md`](docs/LICENSE_AND_ATTRIBUTION_RULES.md)
+
+## Contributors & Acknowledgements
+
+- **Eric Wong** — Project Lead, Pipeline Engineering & Pilot Fine-Tuning
+- **Natty** — **Native Lao Linguistic Reviewer** (100% native Lao verification, editing & Anti-Thai-Creep QA on `dpo`, `sft_native`, and `benchmark`)

@@ -92,13 +92,18 @@ Notable qualitative fixes:
 ## Companion Corpus (`CC-BY-SA-4.0`)
 - Cleaned Lao Wikipedia (`1,747` articles, 0 Thai script chars, 96.37% avg Lao ratio): [`pswong661/SounadaConcept-Wiki`](https://huggingface.co/datasets/pswong661/SounadaConcept-Wiki)
 
+## Contributors & Acknowledgements
+
+- **Eric Wong** — Project Lead, Pipeline Engineering, Pilot Fine-Tuning & Curation (`SounadaConcept / LaoPride`)
+- **Natty** — **Native Lao Linguistic Reviewer** (100% native Lao verification, naturalness editing, and Anti-Thai-Creep QA across all `dpo`, `sft_native`, and `benchmark` splits)
+
 ## Citation
 
 ```bibtex
 @dataset{sounadaconcept_2026,
   title     = {SounadaConcept: Open Native Lao Language Dataset and Anti-Thai-Creep Benchmark},
-  author    = {SounadaConcept / LaoPride Contributors},
+  author    = {Eric Wong and Natty (SounadaConcept / LaoPride)},
   year      = {2026},
-  url       = {https://github.com/pswong661-eng/LaoPride}
+  url       = {https://huggingface.co/datasets/pswong661/SounadaConcept}
 }
 ```
