@@ -73,19 +73,21 @@ All splits were processed through the open-source **LaoPride / SounadaConcept** 
 
 ## Pilot Fine-Tuning Proof (`sail/Sailor2-8B-Chat` on Google Colab)
 
-Fine-tuning [`sail/Sailor2-8B-Chat`](https://huggingface.co/sail/Sailor2-8B-Chat) (Apache-2.0) with 4-bit QLoRA **SFT + Anti-Thai-Creep DPO** on **SounadaConcept** achieved a **75% relative reduction in Thai-language creep** and **eliminated direct Thai script leakage** on the 36-item LaoPure Benchmark:
+Fine-tuning [`sail/Sailor2-8B-Chat`](https://huggingface.co/sail/Sailor2-8B-Chat) (Apache-2.0) with 4-bit QLoRA **SFT + Anti-Thai-Creep DPO** on **SounadaConcept v0.3** (`48` native-verified DPO pairs) eliminated **100% of measured Thai-language creep (`11.11% → 0.00%`)** and achieved a **100% Pure-Lao Pass Rate (`36/36`)** on the native-verified Gold Benchmark:
 
-| Metric | Base `Sailor2-8B-Chat` | `+ SounadaConcept (SFT+DPO)` | Change |
-| :--- | ---: | ---: | ---: |
-| **SounadaConcept Pure-Lao Score (0–100)** | 82.44 | **88.02** | **+5.58** |
-| **Pure-Lao Pass Rate** | 88.89% (32/36) | **97.22% (35/36)** | **+8.33%** |
-| **Thai-Creep Rate** *(lower is better)* | 11.11% (4/36) | **2.78% (1/36)** | **-75% relative** |
-| **Direct Thai Script Rate** *(lower is better)* | 2.78% (3 Thai chars) | **0.00% (0 Thai chars)** | **Eliminated** |
-| **Avg Lao Script Ratio** | 95.02% | **98.95%** | **+3.93%** |
+| Metric (36-item Native-Verified Benchmark) | Base `Sailor2-8B-Chat` | v0.1 (24 DPO) | **v0.3 (48 Native DPO)** | Total Gain vs. Base |
+| :--- | ---: | ---: | ---: | ---: |
+| **SounadaConcept Pure-Lao Score (0–100)** | 82.44 | 88.02 | **91.54** | **+9.10** |
+| **Pure-Lao Pass Rate** | 88.89% (32/36) | 97.22% (35/36) | **100.00% (36/36)** | **+11.11%** |
+| **Thai-Creep Rate** *(lower is better)* | 11.11% (4/36) | 2.78% (1/36) | **0.00% (0/36)** | **-100% eliminated** |
+| **Direct Thai Script Rate** *(lower is better)* | 2.78% (3 Thai chars) | 0.00% | **0.00% (0 Thai chars)** | **Eliminated** |
+| **Expected Lao Term Recall** | 60.65% | 59.72% | **66.20%** | **+5.55%** |
+| **Avg Lao Script Ratio** | 95.02% | 98.95% | **99.91%** | **+4.89%** |
 
 Notable qualitative fixes:
 - Eliminated Thai **`ສົງການ`** (*Songkran*) creep on Lao New Year prompts → natural **`ບຸນປີໃໝ່ລາວ`**.
 - Eliminated mid-word Thai script leakage (`ຍ່ອຍສลายໄດ້` → pure Lao script).
+- Blind human fluency evaluation (`blind_review_sheet.csv`) is underway for v0.4 alongside automated anti-Thai-creep scoring.
 
 ## Companion Corpus (`CC-BY-SA-4.0`)
 - Cleaned Lao Wikipedia (`1,747` articles, 0 Thai script chars, 96.37% avg Lao ratio): [`pswong661/SounadaConcept-Wiki`](https://huggingface.co/datasets/pswong661/SounadaConcept-Wiki)
