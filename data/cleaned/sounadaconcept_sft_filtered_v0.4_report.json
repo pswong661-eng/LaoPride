@@ -1,0 +1,49 @@
+{
+  "dataset_name": "SounadaConcept",
+  "source": "AOYPSK/lao_pairs_final:default",
+  "license": "CC-BY-4.0",
+  "total_input_rows": 5000,
+  "kept_rows": 2999,
+  "rejected_rows": 2001,
+  "keep_rate": 0.5998,
+  "avg_lao_script_ratio_kept": 0.9535,
+  "avg_char_length_kept": 666.7,
+  "elapsed_seconds": 34.778,
+  "rows_per_second": 143.8,
+  "parquet_written": true,
+  "rejection_breakdown": {
+    "synthetic_continuation": 1629,
+    "mid_syllable_cutoff": 506,
+    "too_short": 414,
+    "low_lao_ratio": 150,
+    "thai_creep": 35,
+    "repeated_char_spam": 14,
+    "mt_alpaca_calque": 10,
+    "broken_lao_mt_spacing": 5,
+    "thai_script": 1,
+    "duplicate": 1
+  },
+  "top_thai_creep_triggers": {
+    "thai_vocab:ທຳງານ": 15,
+    "thai_vocab:ສະຫວັດດີ": 13,
+    "thai_script:[U+0E00-U+0E7F]": 8,
+    "thai_vocab:ຈິງຫຼື": 6,
+    "thai_calque:ສັມພັນ": 2,
+    "thai_vocab:ເຄືອຢາດ": 1,
+    "thai_vocab:ໂຮງພະຍາບານ": 1,
+    "thai_particle:ຄຣັບ": 1,
+    "thai_vocab:ນ້ຳແຂງ": 1,
+    "thai_calque:ມະເຂືອ": 1,
+    "thai_vocab:ຈິງໆ": 1,
+    "thai_vocab:ດີມາກ": 1
+  },
+  "thresholds": {
+    "min_chars": 30,
+    "max_chars": 20000,
+    "min_lao_ratio": 0.65,
+    "max_thai_chars": 0,
+    "max_creep_score": 2.0,
+    "exclude_synthetic_continuations": true
+  },
+  "output_path": "data/cleaned/sounadaconcept_sft_filtered_v0.4.jsonl"
+}

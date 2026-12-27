@@ -106,6 +106,29 @@ def has_mid_syllable_cutoff(text: str) -> bool:
     )
 
 
+# Clunky machine-translated English Alpaca / placeholder tells
+_TRANSLATIONESE_PATTERNS = [
+    re.compile(r"ປຽບທຽບແລະກົງກັນຂ້າມ"),  # literal MT of "Compare and contrast"
+    re.compile(r"ມີໂຕນ"),                  # literal MT of "has tone"
+    re.compile(r"\b(?:xyzcorp|example\.com|patricksmith\.com)\b", re.IGNORECASE),
+    re.compile(r"\[(?:Your Name|Insert [^\]]+|Company Name)\]", re.IGNORECASE),
+]
+# Broken MT Lao word-segmentation artifacts like "ນຳ ໃຊ້", "ອາຊະຍາ ກຳ", "ກຳ ລັງ"
+_BROKEN_LAO_SPACING_RE = re.compile(r"(?:ນຳ ໃຊ້|ກຳ ລັງ|ອາຊະຍາ ກຳ|ສະ ແດງ|ປະ ຕິບັດ|ສຳ ລັບ)")
+
+
+def detect_translationese_issues(text: str) -> list[str]:
+    """Return translationese / MT-Alpaca quality flags found in text."""
+    issues: list[str] = []
+    for pat in _TRANSLATIONESE_PATTERNS:
+        if pat.search(text):
+            issues.append("mt_alpaca_calque")
+            break
+    if len(_BROKEN_LAO_SPACING_RE.findall(text)) >= 2:
+        issues.append("broken_lao_mt_spacing")
+    return issues
+
+
 def check_quality_filters(
     text: str,
     stats: ScriptStats,
@@ -115,6 +138,7 @@ def check_quality_filters(
     min_lao_ratio: float = 0.65,
     max_thai_chars: int = 0,
     reject_mid_syllable_cutoff: bool = True,
+    reject_translationese: bool = True,
 ) -> list[str]:
     """Return a list of rejection reasons (empty list means passed)."""
     reasons: list[str] = []
@@ -128,6 +152,8 @@ def check_quality_filters(
         reasons.append(f"low_lao_ratio({stats.lao_script_ratio:.2f}<{min_lao_ratio})")
     if reject_mid_syllable_cutoff and has_mid_syllable_cutoff(text):
         reasons.append("mid_syllable_cutoff")
+    if reject_translationese:
+        reasons.extend(detect_translationese_issues(text))
     if _REPEAT_CHAR_RE.search(text):
         reasons.append("repeated_char_spam")
     urls = _URL_RE.findall(text)

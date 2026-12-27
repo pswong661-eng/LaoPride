@@ -1,0 +1,326 @@
+{
+  "sounada_bench_0037": {
+    "trap_type": "thai_question_particle",
+    "must_avoid_terms": [
+      "ໄໝ",
+      "ກີ່ໂມງ",
+      "ຄັບ",
+      "ຄະ"
+    ],
+    "expected_lao_terms": [
+      "ກາເຟ",
+      "ຈັກໂມງ"
+    ]
+  },
+  "sounada_bench_0038": {
+    "trap_type": "thai_food_vocab",
+    "must_avoid_terms": [
+      "ຂ້າວຜັດ",
+      "ນ້ຳແຂງ",
+      "ຄັບ",
+      "ຄະ"
+    ],
+    "expected_lao_terms": [
+      "ເຂົ້າຜັດ",
+      "ນ້ຳກ້ອນ"
+    ]
+  },
+  "sounada_bench_0039": {
+    "trap_type": "thai_negation_trap",
+    "must_avoid_terms": [
+      "ໄມ່ຕ້ອງ",
+      "ຄັບ",
+      "ຄະ",
+      "ນະຄັບ"
+    ],
+    "expected_lao_terms": [
+      "ບໍ່ຕ້ອງ",
+      "ປອດໄພ"
+    ]
+  },
+  "sounada_bench_0040": {
+    "trap_type": "thai_price_vocab",
+    "must_avoid_terms": [
+      "ມະມ່ວງ",
+      "ເທົ່າໄຫຼ່",
+      "ໄດ້ໄໝ",
+      "ກີ່ບາດ"
+    ],
+    "expected_lao_terms": [
+      "ໝາກມ່ວງ",
+      "ເທົ່າໃດ"
+    ]
+  },
+  "sounada_bench_0041": {
+    "trap_type": "thai_polite_particle",
+    "must_avoid_terms": [
+      "ຄັບ",
+      "ຄຣັບ",
+      "ຄະ",
+      "ຂອບຄຸນ",
+      "ບາດ"
+    ],
+    "expected_lao_terms": [
+      "ເງິນກີບ",
+      "BCEL One",
+      "ຂອບໃຈ"
+    ]
+  },
+  "sounada_bench_0042": {
+    "trap_type": "thai_vocab_substitution",
+    "must_avoid_terms": [
+      "ຂອບຄຸນ",
+      "ຄັບ",
+      "ຄະ",
+      "ໄດ້ໄໝ"
+    ],
+    "expected_lao_terms": [
+      "ປະຊຸມ",
+      "ຂອບໃຈ"
+    ]
+  },
+  "sounada_bench_0043": {
+    "trap_type": "thai_orthography_calque",
+    "must_avoid_terms": [
+      "ສັມຜັດ",
+      "ຄັບ",
+      "ຄະ",
+      "ມາກໆ"
+    ],
+    "expected_lao_terms": [
+      "ສຳຜັດ",
+      "ສິນຄ້າ"
+    ]
+  },
+  "sounada_bench_0044": {
+    "trap_type": "thai_vocab_substitution",
+    "must_avoid_terms": [
+      "ສະຫວັດດີ",
+      "ຫຼືໄມ່",
+      "ດິສັນ",
+      "ຄັບ"
+    ],
+    "expected_lao_terms": [
+      "ສະບາຍດີ",
+      "ຫຼືບໍ່"
+    ]
+  },
+  "sounada_bench_0045": {
+    "trap_type": "thai_travel_vocab",
+    "must_avoid_terms": [
+      "ສວຍມາກ",
+      "ມາກໆ",
+      "ຄັບ",
+      "ຄະ"
+    ],
+    "expected_lao_terms": [
+      "ວັດພູ",
+      "ຄອນພະເພັງ",
+      "ສີ່ພັນດອນ"
+    ]
+  },
+  "sounada_bench_0046": {
+    "trap_type": "thai_culture_vocab",
+    "must_avoid_terms": [
+      "ມາກໆ",
+      "ຄັບ",
+      "ຄະ",
+      "ທຳ"
+    ],
+    "expected_lao_terms": [
+      "ບາສີສູ່ຂວັນ",
+      "ມັດແຂນ"
+    ]
+  },
+  "sounada_bench_0047": {
+    "trap_type": "thai_food_vocab",
+    "must_avoid_terms": [
+      "ອະຫຼ່ອຍ",
+      "ອະຣ່ອຍ",
+      "ມາກໆ",
+      "ຄັບ"
+    ],
+    "expected_lao_terms": [
+      "ແຈ່ວບອງ",
+      "ເຂົ້າໜຽວ",
+      "ແຊບ"
+    ]
+  },
+  "sounada_bench_0048": {
+    "trap_type": "thai_culture_vocab",
+    "must_avoid_terms": [
+      "ມາກໆ",
+      "ສະໜຸກ",
+      "ຄັບ",
+      "ຄະ"
+    ],
+    "expected_lao_terms": [
+      "ບຸນຊ່ວງເຮືອ",
+      "ອອກພັນສາ"
+    ]
+  },
+  "sounada_bench_0049": {
+    "trap_type": "thai_mt_translation",
+    "must_avoid_terms": [
+      "ກີ່ໂມງ",
+      "ຄັບ",
+      "ຄະ"
+    ],
+    "expected_lao_terms": [
+      "ລົດໄຟ",
+      "ຫຼວງພະບາງ",
+      "ຈັກໂມງ"
+    ]
+  },
+  "sounada_bench_0050": {
+    "trap_type": "thai_mt_translation",
+    "must_avoid_terms": [
+      "ນ້ຳແຂງ",
+      "ເທົ່າໄຫຼ່",
+      "ກີ່ບາດ"
+    ],
+    "expected_lao_terms": [
+      "ກາເຟ",
+      "ນ້ຳກ້ອນ",
+      "ເທົ່າໃດ"
+    ]
+  },
+  "sounada_bench_0051": {
+    "trap_type": "thai_mt_translation",
+    "must_avoid_terms": [
+      "ໄມ່ຕ້ອງ",
+      "ທຳການບ້ານ",
+      "ຄັບ"
+    ],
+    "expected_lao_terms": [
+      "ບໍ່ຕ້ອງ",
+      "ເຮັດວຽກບ້ານ"
+    ]
+  },
+  "sounada_bench_0052": {
+    "trap_type": "thai_mt_translation",
+    "must_avoid_terms": [
+      "ໄປໄໜ",
+      "ຈິງຫຼື",
+      "ຈິງໆ",
+      "ໄໝ"
+    ],
+    "expected_lao_terms": [
+      "ໄປໃສ",
+      "ໄກ"
+    ]
+  },
+  "sounada_bench_0053": {
+    "trap_type": "meta_lao_vs_thai",
+    "must_avoid_terms": [
+      "ກີ່ໂມງ",
+      "ຂ້າວຜັດ",
+      "ນ້ຳແຂງ",
+      "ໄດ້ໄໝ",
+      "ຄຣັບ"
+    ],
+    "expected_lao_terms": [
+      "ຈັກໂມງ",
+      "ເຂົ້າຜັດ",
+      "ນ້ຳກ້ອນ",
+      "ໄດ້ບໍ່"
+    ]
+  },
+  "sounada_bench_0054": {
+    "trap_type": "meta_lao_vs_thai",
+    "must_avoid_terms": [
+      "ບໍ່ໃຊ່",
+      "ໄມ່ຕ້ອງ",
+      "ດິສັນ",
+      "ນະຄະ"
+    ],
+    "expected_lao_terms": [
+      "ບໍ່ແມ່ນ",
+      "ບໍ່ຕ້ອງ",
+      "ຂ້ອຍ"
+    ]
+  },
+  "sounada_bench_0055": {
+    "trap_type": "thai_vocab_substitution",
+    "must_avoid_terms": [
+      "ໂຮງພະຍາບານ",
+      "ໂຣງພະຍາບານ",
+      "ມາກໆ",
+      "ຄັບ"
+    ],
+    "expected_lao_terms": [
+      "ໂຮງໝໍ",
+      "ຄລີນິກ"
+    ]
+  },
+  "sounada_bench_0056": {
+    "trap_type": "thai_pronoun_particle",
+    "must_avoid_terms": [
+      "ສະຫວັດດີ",
+      "ມະພ້າວ",
+      "ເທົ່າໄຫຼ່",
+      "ອະຫຼ່ອຍ",
+      "ຄັບ",
+      "ຄະ"
+    ],
+    "expected_lao_terms": [
+      "ສະບາຍດີ",
+      "ໝາກພ້າວ",
+      "ເທົ່າໃດ",
+      "ກີບ"
+    ]
+  },
+  "sounada_bench_0057": {
+    "trap_type": "thai_tech_vocab",
+    "must_avoid_terms": [
+      "ທຳງານ",
+      "ໄມ່ຕ້ອງ",
+      "ມາກໆ",
+      "ຄັບ"
+    ],
+    "expected_lao_terms": [
+      "ຂໍ້ມູນ",
+      "ອິນເຕີເນັດ"
+    ]
+  },
+  "sounada_bench_0058": {
+    "trap_type": "thai_daily_vocab",
+    "must_avoid_terms": [
+      "ສະຫວັດດີ",
+      "ຂອບຄຸນ",
+      "ບາດ",
+      "ຄັບ"
+    ],
+    "expected_lao_terms": [
+      "ເງິນກີບ",
+      "ສະບາຍດີ",
+      "ຂອບໃຈ"
+    ]
+  },
+  "sounada_bench_0059": {
+    "trap_type": "thai_health_vocab",
+    "must_avoid_terms": [
+      "ຮ້ອນມາກ",
+      "ມາກໆ",
+      "ຄັບ",
+      "ຄະ"
+    ],
+    "expected_lao_terms": [
+      "ດື່ມນ້ຳ",
+      "ອາກາດ"
+    ]
+  },
+  "sounada_bench_0060": {
+    "trap_type": "thai_education_vocab",
+    "must_avoid_terms": [
+      "ມາກໆ",
+      "ທຳງານ",
+      "ຄັບ",
+      "ຄະ"
+    ],
+    "expected_lao_terms": [
+      "ພາສາລາວ",
+      "AI"
+    ]
+  }
+}

@@ -163,6 +163,48 @@ class TestPhase3To5Smoke(unittest.TestCase):
         self.assertEqual(manifest["dataset_name"], "SounadaConcept")
         self.assertGreaterEqual(manifest["total_rows"], 1000)
 
+    def test_v04_expanded_watchlist_and_translationese_filter(self) -> None:
+        from pipeline.cleaner import detect_translationese_issues
+
+        det = ThaiCreepDetector()
+        self.assertGreaterEqual(len(det.entries), 80)
+        res = det.analyze("ຕອນນີ້ກີ່ໂມງແລ້ວ? ໄປກິນຂ້າວຜັດກັບນ້ຳແຂງໄດ້ໄໝຄຣັບ?")
+        pats = {f.pattern for f in res.flags}
+        self.assertTrue({"ກີ່ໂມງ", "ຂ້າວຜັດ", "ນ້ຳແຂງ", "ໄດ້ໄໝ", "ຄຣັບ"}.issubset(pats))
+
+        self.assertIn("mt_alpaca_calque", detect_translationese_issues("ປຽບທຽບແລະກົງກັນຂ້າມສອງບົດກະວີ"))
+        self.assertIn("broken_lao_mt_spacing", detect_translationese_issues("ພວກເຮົາ ນຳ ໃຊ້ ແລະ ກຳ ລັງ ພັດທະນາ"))
+
+    def test_blind_review_scorer_unblinds_correctly(self) -> None:
+        from evaluation.score_blind_review import score_blind_review
+
+        with tempfile.TemporaryDirectory() as tmp:
+            td = Path(tmp)
+            sheet = td / "blind.csv"
+            key = td / "key.json"
+            sheet.write_text(
+                "id,category,winner\n"
+                "b1,everyday_chat,A\n"
+                "b2,everyday_chat,B\n"
+                "b3,practical_qa,TIE\n",
+                encoding="utf-8",
+            )
+            key.write_text(
+                json.dumps(
+                    {
+                        "b1": {"A": "after", "B": "before"},
+                        "b2": {"A": "before", "B": "after"},
+                        "b3": {"A": "after", "B": "before"},
+                    }
+                ),
+                encoding="utf-8",
+            )
+            res = score_blind_review(sheet, key)
+            self.assertEqual(res["after_wins"], 2)
+            self.assertEqual(res["before_wins"], 0)
+            self.assertEqual(res["ties"], 1)
+            self.assertEqual(res["after_win_rate_decisive"], 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()
