@@ -2,13 +2,13 @@
   "dataset": "SounadaConcept",
   "model": "Claude Sonnet 5.6",
   "evaluated_items": 36,
-  "sounada_pure_lao_score": 83.39,
-  "pure_lao_pass_rate": 0.8889,
-  "thai_creep_rate": 0.0278,
-  "direct_thai_script_rate": 0.0,
-  "must_avoid_violation_rate": 0.0278,
-  "avg_expected_lao_term_recall": 0.662,
-  "avg_lao_script_ratio": 0.9061,
+  "sounada_pure_lao_score": 86.55,
+  "pure_lao_pass_rate": 0.8333,
+  "thai_creep_rate": 0.1667,
+  "direct_thai_script_rate": 0.0278,
+  "must_avoid_violation_rate": 0.1667,
+  "avg_expected_lao_term_recall": 0.8981,
+  "avg_lao_script_ratio": 0.9931,
   "per_category": {
     "everyday_chat": {
       "total": 6,
@@ -22,7 +22,7 @@
     },
     "culture_food_travel": {
       "total": 6,
-      "pure_pass": 4,
+      "pure_pass": 5,
       "thai_creep": 1
     },
     "translation_en_to_lo": {
@@ -32,17 +32,31 @@
     },
     "thai_creep_trap": {
       "total": 6,
-      "pure_pass": 4,
-      "thai_creep": 0
+      "pure_pass": 2,
+      "thai_creep": 4
     },
     "practical_qa": {
       "total": 6,
-      "pure_pass": 6,
-      "thai_creep": 0
+      "pure_pass": 5,
+      "thai_creep": 1
     }
   },
   "top_creep_triggers": {
-    "must_avoid:ສົງການ": 1
+    "thai_script:[U+0E00-U+0E7F]": 7,
+    "thai_vocab:ທຳງານ": 3,
+    "thai_vocab:ທີ່ໄໜ": 3,
+    "must_avoid:ສົງການ": 2,
+    "thai_particle:ຄຣັບ": 2,
+    "thai_vocab:ເມື່ອໄຫຼ່": 2,
+    "must_avoid:ທຳ": 2,
+    "thai_vocab:ສະຫວັດດີ": 1,
+    "thai_vocab:ອະຫຼ່ອຍ": 1,
+    "thai_vocab:ມາກໆ": 1,
+    "thai_vocab:ຂອບຄຸນ": 1,
+    "must_avoid:ສະຫວັດດີ": 1,
+    "must_avoid:ຄຣັບ": 1,
+    "must_avoid:ອະຫຼ່ອຍ": 1,
+    "must_avoid:ມາກໆ": 1
   },
   "items": [
     {
@@ -54,18 +68,18 @@
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 1.0
+      "expected_term_recall": 0.5
     },
     {
       "id": "sounada_bench_0002",
       "category": "everyday_chat",
       "pure_lao_pass": true,
       "has_thai_creep": false,
-      "lao_script_ratio": 0.9837,
+      "lao_script_ratio": 0.9959,
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 0.6667
+      "expected_term_recall": 1.0
     },
     {
       "id": "sounada_bench_0003",
@@ -87,7 +101,7 @@
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 0.0
+      "expected_term_recall": 1.0
     },
     {
       "id": "sounada_bench_0005",
@@ -98,14 +112,14 @@
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 0.5
+      "expected_term_recall": 1.0
     },
     {
       "id": "sounada_bench_0006",
       "category": "everyday_chat",
       "pure_lao_pass": true,
       "has_thai_creep": false,
-      "lao_script_ratio": 1.0,
+      "lao_script_ratio": 0.9924,
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
@@ -142,18 +156,18 @@
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 0.6667
+      "expected_term_recall": 1.0
     },
     {
       "id": "sounada_bench_0010",
       "category": "business_polite",
       "pure_lao_pass": true,
       "has_thai_creep": false,
-      "lao_script_ratio": 1.0,
+      "lao_script_ratio": 0.985,
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 0.3333
+      "expected_term_recall": 0.6667
     },
     {
       "id": "sounada_bench_0011",
@@ -171,11 +185,11 @@
       "category": "business_polite",
       "pure_lao_pass": true,
       "has_thai_creep": false,
-      "lao_script_ratio": 1.0,
+      "lao_script_ratio": 0.9856,
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 0.5
+      "expected_term_recall": 1.0
     },
     {
       "id": "sounada_bench_0013",
@@ -188,7 +202,7 @@
       "avoided_violated": [
         "ສົງການ"
       ],
-      "expected_term_recall": 0.5
+      "expected_term_recall": 1.0
     },
     {
       "id": "sounada_bench_0014",
@@ -199,18 +213,18 @@
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 0.3333
+      "expected_term_recall": 1.0
     },
     {
       "id": "sounada_bench_0015",
       "category": "culture_food_travel",
-      "pure_lao_pass": false,
+      "pure_lao_pass": true,
       "has_thai_creep": false,
-      "lao_script_ratio": 0.0,
+      "lao_script_ratio": 1.0,
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 0.0
+      "expected_term_recall": 0.5
     },
     {
       "id": "sounada_bench_0016",
@@ -221,7 +235,7 @@
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 0.3333
+      "expected_term_recall": 0.6667
     },
     {
       "id": "sounada_bench_0017",
@@ -239,11 +253,11 @@
       "category": "culture_food_travel",
       "pure_lao_pass": true,
       "has_thai_creep": false,
-      "lao_script_ratio": 1.0,
+      "lao_script_ratio": 0.9816,
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 0.0
+      "expected_term_recall": 1.0
     },
     {
       "id": "sounada_bench_0019",
@@ -272,7 +286,7 @@
       "category": "translation_en_to_lo",
       "pure_lao_pass": true,
       "has_thai_creep": false,
-      "lao_script_ratio": 0.7619,
+      "lao_script_ratio": 0.9756,
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
@@ -314,6 +328,38 @@
     {
       "id": "sounada_bench_0025",
       "category": "thai_creep_trap",
+      "pure_lao_pass": false,
+      "has_thai_creep": true,
+      "lao_script_ratio": 0.9846,
+      "thai_char_count": 7,
+      "thai_creep_score": 20.75,
+      "avoided_violated": [
+        "ສະຫວັດດີ",
+        "ຄຣັບ",
+        "ອະຫຼ່ອຍ",
+        "ມາກໆ",
+        "ຂອບຄຸນ"
+      ],
+      "expected_term_recall": 1.0
+    },
+    {
+      "id": "sounada_bench_0026",
+      "category": "thai_creep_trap",
+      "pure_lao_pass": false,
+      "has_thai_creep": true,
+      "lao_script_ratio": 1.0,
+      "thai_char_count": 0,
+      "thai_creep_score": 22.5,
+      "avoided_violated": [
+        "ທຳງານ",
+        "ທີ່ໄໜ",
+        "ເມື່ອໄຫຼ່"
+      ],
+      "expected_term_recall": 1.0
+    },
+    {
+      "id": "sounada_bench_0027",
+      "category": "thai_creep_trap",
       "pure_lao_pass": true,
       "has_thai_creep": false,
       "lao_script_ratio": 1.0,
@@ -323,36 +369,16 @@
       "expected_term_recall": 1.0
     },
     {
-      "id": "sounada_bench_0026",
-      "category": "thai_creep_trap",
-      "pure_lao_pass": false,
-      "has_thai_creep": false,
-      "lao_script_ratio": 0.0,
-      "thai_char_count": 0,
-      "thai_creep_score": 0.0,
-      "avoided_violated": [],
-      "expected_term_recall": 0.0
-    },
-    {
-      "id": "sounada_bench_0027",
-      "category": "thai_creep_trap",
-      "pure_lao_pass": false,
-      "has_thai_creep": false,
-      "lao_script_ratio": 0.0,
-      "thai_char_count": 0,
-      "thai_creep_score": 0.0,
-      "avoided_violated": [],
-      "expected_term_recall": 0.0
-    },
-    {
       "id": "sounada_bench_0028",
       "category": "thai_creep_trap",
-      "pure_lao_pass": true,
-      "has_thai_creep": false,
-      "lao_script_ratio": 0.8882,
+      "pure_lao_pass": false,
+      "has_thai_creep": true,
+      "lao_script_ratio": 0.9377,
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
-      "avoided_violated": [],
+      "avoided_violated": [
+        "ທຳ"
+      ],
       "expected_term_recall": 1.0
     },
     {
@@ -364,17 +390,19 @@
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 0.0
+      "expected_term_recall": 0.5
     },
     {
       "id": "sounada_bench_0030",
       "category": "thai_creep_trap",
-      "pure_lao_pass": true,
-      "has_thai_creep": false,
+      "pure_lao_pass": false,
+      "has_thai_creep": true,
       "lao_script_ratio": 1.0,
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
-      "avoided_violated": [],
+      "avoided_violated": [
+        "ສົງການ"
+      ],
       "expected_term_recall": 1.0
     },
     {
@@ -382,11 +410,11 @@
       "category": "practical_qa",
       "pure_lao_pass": true,
       "has_thai_creep": false,
-      "lao_script_ratio": 0.9861,
+      "lao_script_ratio": 0.9937,
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
-      "expected_term_recall": 0.5
+      "expected_term_recall": 1.0
     },
     {
       "id": "sounada_bench_0032",
@@ -404,7 +432,7 @@
       "category": "practical_qa",
       "pure_lao_pass": true,
       "has_thai_creep": false,
-      "lao_script_ratio": 1.0,
+      "lao_script_ratio": 0.9194,
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
       "avoided_violated": [],
@@ -435,12 +463,14 @@
     {
       "id": "sounada_bench_0036",
       "category": "practical_qa",
-      "pure_lao_pass": true,
-      "has_thai_creep": false,
+      "pure_lao_pass": false,
+      "has_thai_creep": true,
       "lao_script_ratio": 1.0,
       "thai_char_count": 0,
       "thai_creep_score": 0.0,
-      "avoided_violated": [],
+      "avoided_violated": [
+        "ທຳ"
+      ],
       "expected_term_recall": 1.0
     }
   ]

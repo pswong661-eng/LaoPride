@@ -91,16 +91,18 @@ Notable qualitative fixes:
 
 ## Frontier Model Lao Leaderboard (36-Item Native-Verified Gold Benchmark)
 
-Evaluated identically with `evaluation/run_frontier_leaderboard.py` and `evaluation/score_benchmark.py` (raw predictions and eval JSONs archived in [`evaluation/results/frontier_leaderboard/`](https://github.com/pswong661-eng/LaoPride/tree/main/evaluation/results/frontier_leaderboard)):
+Evaluated identically with `evaluation/run_frontier_leaderboard.py` and `evaluation/score_benchmark.py` (100% complete responses — `0` empty outputs across all 4 frontier labs; raw predictions and eval JSONs archived in [`evaluation/results/frontier_leaderboard/`](https://github.com/pswong661-eng/LaoPride/tree/main/evaluation/results/frontier_leaderboard)):
 
 | Rank | Model | Pure-Lao Score (0–100) | Pure-Lao Pass Rate | Thai-Creep Rate ↓ | Direct Thai Script ↓ | Expected Lao Recall | Avg Lao Ratio |
 | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | **`sail/Sailor2-8B-Chat` + `SounadaConcept` (v0.3)** | **91.54** | **100.00%** | **0.00%** | **0.00%** | 66.20% | 99.91% |
-| 2 | **Claude Sonnet 5.6*** | **83.39** | 88.89% | 2.78% | 0.00% | 66.20% | 90.61% |
-| 3 | **`sail/Sailor2-8B-Chat` (BASE)** | **82.44** | 88.89% | 11.11% | 2.78% | 60.65% | 95.02% |
-| 4 | **GPT-4.1** | **79.55** | 80.56% | **19.44%** | **2.78%** | **68.98%** | 99.39% |
+| 2 | **Grok 4.7** (`x-ai/grok-4.7`) | **91.21** | 91.67% | 8.33% | 0.00% | 86.57% | 99.81% |
+| 3 | **Claude Sonnet 5.6** (`anthropic/claude-sonnet-5.6`) | **86.55** | 83.33% | 16.67% | 2.78% | **89.81%** | 99.31% |
+| 4 | **`sail/Sailor2-8B-Chat` (BASE)** | **82.44** | 88.89% | 11.11% | 2.78% | 60.65% | 95.02% |
+| 5 | **GPT-4.1** (`openai/gpt-4.1`) | **79.55** | 80.56% | **19.44%** | 2.78% | 68.98% | 99.39% |
+| 6 | **Gemini 3.8 Flash** (`google/gemini-3.8-flash`) | **72.90** | 80.56% | 11.11% | 0.00% | 44.91% | 93.05% |
 
-*Methodology notes: `GPT-4.1` produced 36/36 complete responses (`7/36` flagged for Thai creep: `ສົ້ມຕຳ`, `ນ້ຳແຂງ`, `ຄັບ`, `ທຳງານ`, `ທານ`, and 2 direct Thai script chars). `Claude Sonnet 5.6` flagged `1/36` for Thai creep (`ສົງການ` on Lao New Year) and had 3 empty responses at `max_tokens=256` on OpenRouter; `Gemini` and `Grok` will be added at `max_tokens=1024` in the next leaderboard refresh.*
+*Key finding: Every major frontier model exhibited measurable Thai-language creep (`8.33%–19.44%`) on native Lao prompts — including `ສົ້ມຕຳ`, `ນ້ຳແຂງ`, `ມະນາວ`, `ສົງການ`, `ຄັບ`/`ຄຣັບ`, and raw Thai script characters (`Claude Sonnet 5.6`: 7 Thai chars; `GPT-4.1`: 2 Thai chars). Fine-tuning open 8B `Sailor2-8B-Chat` on `SounadaConcept` eliminated 100% of measured Thai creep (`0.00%`).*
 
 ## Companion Corpus (`CC-BY-SA-4.0`)
 - Cleaned Lao Wikipedia (`1,747` articles, 0 Thai script chars, 96.37% avg Lao ratio): [`pswong661/SounadaConcept-Wiki`](https://huggingface.co/datasets/pswong661/SounadaConcept-Wiki)
