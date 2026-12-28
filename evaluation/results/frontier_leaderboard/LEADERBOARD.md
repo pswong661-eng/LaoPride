@@ -1,5 +1,7 @@
 ## SounadaConcept Frontier Lao Leaderboard (36-Item Native-Verified Gold Benchmark)
 
+**How to read these results:** this is a small pilot on 36 questions, scored automatically for Thai mixing, and built by the same team as the training data. Small score gaps (such as 91.54 vs. 91.21) are not meaningful, and the score does not measure overall Lao quality: some frontier models used far more of the expected Lao terms.
+
 | Rank | Model | Pure-Lao Score (0–100) | Pure-Lao Pass Rate | Thai-Creep Rate ↓ | Direct Thai Script ↓ | Expected Lao Recall | Avg Lao Ratio |
 | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | **sail/Sailor2-8B-Chat + SounadaConcept (SFT+DPO)** | **91.54** | 100.00% | 0.00% | 0.00% | 66.20% | 99.91% |

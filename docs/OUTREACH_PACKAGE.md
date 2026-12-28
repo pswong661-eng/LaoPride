@@ -24,6 +24,8 @@
 > - **Expected Lao Term Recall:** `60.65%` → **`66.20%`**
 > - **SounadaConcept Pure-Lao Score:** `82.44` → **`91.54`**
 >
+> This is a small 36-question pilot with automated scoring, not a measure of overall Lao quality.
+>
 > All `48` DPO pairs, `48` native SFT pairs, and `36` Gold Benchmark items are 100% reviewed and signed off by a native Lao speaker (`verified_by_native: true`), with zero ShareAlike data in the main repo so it is frictionless for future Sailor post-training and SEA evaluation suites.
 >
 > We would love any feedback and would be thrilled if SounadaConcept is useful for future Sailor / SeaEval benchmarks!
@@ -62,6 +64,8 @@
 > - Pure-Lao Pass Rate: `88.89%` → **`100.00%`** (36/36)
 > - Thai-Creep Rate: `11.11%` → **`0.00%`**
 > - Direct Thai Script: `2.78%` → **`0.00%`**
+>
+> Small 36-question pilot, automated scoring.
 >
 > Dataset: https://huggingface.co/datasets/pswong661/SounadaConcept
 > Code & Cleaning Pipeline: https://github.com/pswong661-eng/LaoPride

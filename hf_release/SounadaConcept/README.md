@@ -73,14 +73,14 @@ All splits were processed through the open-source **LaoPride / SounadaConcept** 
 
 ## Pilot Fine-Tuning Proof (`sail/Sailor2-8B-Chat` on Google Colab)
 
-Fine-tuning [`sail/Sailor2-8B-Chat`](https://huggingface.co/sail/Sailor2-8B-Chat) (Apache-2.0) with 4-bit QLoRA **SFT + Anti-Thai-Creep DPO** on **SounadaConcept v0.3** (`48` native-verified DPO pairs) eliminated **100% of measured Thai-language creep (`11.11% → 0.00%`)** and achieved a **100% Pure-Lao Pass Rate (`36/36`)** on the native-verified Gold Benchmark:
+Fine-tuning [`sail/Sailor2-8B-Chat`](https://huggingface.co/sail/Sailor2-8B-Chat) (Apache-2.0) with 4-bit QLoRA **SFT + Anti-Thai-Creep DPO** on **SounadaConcept v0.3** (`48` native-verified DPO pairs) reduced measured Thai-language creep (**`11.11% → 0.00%`**) and reached a **100% Pure-Lao Pass Rate (`36/36`)** on the native-verified Gold Benchmark:
 
 | Metric (36-item Native-Verified Benchmark) | Base `Sailor2-8B-Chat` | v0.1 (24 DPO) | **v0.3 (48 Native DPO)** | Total Gain vs. Base |
 | :--- | ---: | ---: | ---: | ---: |
 | **SounadaConcept Pure-Lao Score (0–100)** | 82.44 | 88.02 | **91.54** | **+9.10** |
 | **Pure-Lao Pass Rate** | 88.89% (32/36) | 97.22% (35/36) | **100.00% (36/36)** | **+11.11%** |
-| **Thai-Creep Rate** *(lower is better)* | 11.11% (4/36) | 2.78% (1/36) | **0.00% (0/36)** | **-100% eliminated** |
-| **Direct Thai Script Rate** *(lower is better)* | 2.78% (3 Thai chars) | 0.00% | **0.00% (0 Thai chars)** | **Eliminated** |
+| **Thai-Creep Rate** *(lower is better)* | 11.11% (4/36) | 2.78% (1/36) | **0.00% (0/36)** | none detected |
+| **Direct Thai Script Rate** *(lower is better)* | 2.78% (3 Thai chars) | 0.00% | **0.00% (0 Thai chars)** | none detected |
 | **Expected Lao Term Recall** | 60.65% | 59.72% | **66.20%** | **+5.55%** |
 | **Avg Lao Script Ratio** | 95.02% | 98.95% | **99.91%** | **+4.89%** |
 
@@ -90,6 +90,8 @@ Notable qualitative fixes:
 - Blind human fluency evaluation (`blind_review_sheet.csv`) is underway for v0.4 alongside automated anti-Thai-creep scoring.
 
 ## Frontier Model Lao Leaderboard (36-Item Native-Verified Gold Benchmark)
+
+> **How to read these results:** this is a small pilot on 36 questions, scored automatically for Thai mixing, and built by the same team as the training data. Small score gaps (such as 91.54 vs. 91.21) are not meaningful, and the score does not measure overall Lao quality: some frontier models used far more of the expected Lao terms.
 
 Evaluated identically with `evaluation/run_frontier_leaderboard.py` and `evaluation/score_benchmark.py` (100% complete responses — `0` empty outputs across all 4 frontier labs; raw predictions and eval JSONs archived in [`evaluation/results/frontier_leaderboard/`](https://github.com/pswong661-eng/LaoPride/tree/main/evaluation/results/frontier_leaderboard)):
 
@@ -102,7 +104,7 @@ Evaluated identically with `evaluation/run_frontier_leaderboard.py` and `evaluat
 | 5 | **GPT-4.1** (`openai/gpt-4.1`) | **79.55** | 80.56% | **19.44%** | 2.78% | 68.98% | 99.39% |
 | 6 | **Gemini 3.8 Flash** (`google/gemini-3.8-flash`) | **72.90** | 80.56% | 11.11% | 0.00% | 44.91% | 93.05% |
 
-*Key finding: Every major frontier model exhibited measurable Thai-language creep (`8.33%–19.44%`) on native Lao prompts — including `ສົ້ມຕຳ`, `ນ້ຳແຂງ`, `ມະນາວ`, `ສົງການ`, `ຄັບ`/`ຄຣັບ`, and raw Thai script characters (`Claude Sonnet 5.6`: 7 Thai chars; `GPT-4.1`: 2 Thai chars). Fine-tuning open 8B `Sailor2-8B-Chat` on `SounadaConcept` eliminated 100% of measured Thai creep (`0.00%`).*
+*Key finding: On this test, each of the four frontier models showed some Thai-language creep (`8.33%–19.44%`) on native Lao prompts — including `ສົ້ມຕຳ`, `ນ້ຳແຂງ`, `ມະນາວ`, `ສົງການ`, `ຄັບ`/`ຄຣັບ`, and raw Thai script characters (`Claude Sonnet 5.6`: 7 Thai chars; `GPT-4.1`: 2 Thai chars). Fine-tuning open 8B `Sailor2-8B-Chat` on `SounadaConcept` had no Thai creep detected (`0.00%`) on this test.*
 
 ## Companion Corpus (`CC-BY-SA-4.0`)
 - Cleaned Lao Wikipedia (`1,747` articles, 0 Thai script chars, 96.37% avg Lao ratio): [`pswong661/SounadaConcept-Wiki`](https://huggingface.co/datasets/pswong661/SounadaConcept-Wiki)
