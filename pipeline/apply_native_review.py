@@ -52,6 +52,10 @@ def apply_review(review_csv: Path) -> dict[str, Any]:
 
     dpo_by_id = {r["id"]: r for r in _load_jsonl(dpo_path)}
     bench_by_id = {r["id"]: r for r in _load_jsonl(bench_path)}
+    cand_meta_path = DATA_DIR / "benchmark_v0.4_candidates_meta.json"
+    cand_meta: dict[str, dict[str, Any]] = (
+        json.loads(cand_meta_path.read_text(encoding="utf-8")) if cand_meta_path.exists() else {}
+    )
 
     stats = {
         "dpo_approved": 0,
@@ -126,14 +130,15 @@ def apply_review(review_csv: Path) -> dict[str, Any]:
             elif split == "benchmark":
                 seen_bench_ids.add(rid)
                 is_new = rid not in bench_by_id
+                meta = cand_meta.get(rid, {})
                 row = dict(bench_by_id.get(rid) or {
                     "id": rid,
                     "prompt": prompt,
                     "reference_answer": proposed,
                     "category": category or "general",
-                    "trap_type": "native_curated",
-                    "must_avoid_terms": [],
-                    "expected_lao_terms": [],
+                    "trap_type": meta.get("trap_type", "native_curated"),
+                    "must_avoid_terms": meta.get("must_avoid_terms", []),
+                    "expected_lao_terms": meta.get("expected_lao_terms", []),
                     "license": "CC-BY-4.0",
                     "verified_by_native": False,
                 })
@@ -159,13 +164,16 @@ def apply_review(review_csv: Path) -> dict[str, Any]:
                     stats["benchmark_unreviewed"] += 1
                 updated_bench.append(row)
 
-    # Preserve any existing rows not listed in the CSV
+    # Preserve any existing rows not listed in the CSV, then sort cleanly by ID
     for rid, row in dpo_by_id.items():
         if rid not in seen_dpo_ids:
             updated_dpo.append(row)
     for rid, row in bench_by_id.items():
         if rid not in seen_bench_ids:
             updated_bench.append(row)
+
+    updated_dpo.sort(key=lambda r: r["id"])
+    updated_bench.sort(key=lambda r: r["id"])
 
     # Enforce zero prompt leakage between DPO training and Gold Benchmark
     dpo_prompts = {r["prompt"] for r in updated_dpo}

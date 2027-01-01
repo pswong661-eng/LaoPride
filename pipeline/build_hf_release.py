@@ -56,7 +56,9 @@ def build_release() -> dict[str, Any]:
         sft_native, RELEASE_DIR / "data/sft_native/train-00000-of-00001.parquet"
     )
 
-    sft_filtered_raw = _load_jsonl(ROOT / "data/cleaned/sounadaconcept_sft_filtered_v0.1.jsonl")
+    v04_sft_path = ROOT / "data/cleaned/sounadaconcept_sft_filtered_v0.4.jsonl"
+    sft_filtered_src = v04_sft_path if v04_sft_path.exists() else (ROOT / "data/cleaned/sounadaconcept_sft_filtered_v0.1.jsonl")
+    sft_filtered_raw = _load_jsonl(sft_filtered_src)
     sft_filtered = [
         {
             "id": r["id"],
@@ -119,7 +121,7 @@ configs:
         path: data/sft_filtered/train-*.parquet
 ---
 
-# SounadaConcept — Native Lao Language Dataset & Anti-Thai-Creep Benchmark (v0.3)
+# SounadaConcept — Native Lao Language Dataset & Anti-Thai-Creep Benchmark (v0.4)
 
 **SounadaConcept** is a **100% `CC-BY-4.0`** open Lao language dataset and evaluation benchmark designed to eliminate **Thai-language creep** (Thai script mixing, transliterated Thai polite particles, Thai vocabulary substitutions, and Thai orthography calques) in frontier and open-weight LLMs (GPT, Claude, Gemini, Grok, Sailor2, Qwen, Gemma).
 
@@ -132,29 +134,29 @@ configs:
 | `dpo` | `train` | {counts['dpo']} | `CC-BY-4.0` | **100% native-verified** | Anti-Thai-Creep preference pairs (`prompt`, `chosen`, `rejected`) |
 | `benchmark` | `test` | {counts['benchmark']} | `CC-BY-4.0` | **100% native-verified** | Gold LaoPure Evaluation Benchmark (6 categories; never use in training) |
 | `sft_native` | `train` | {counts['sft_native']} | `CC-BY-4.0` | **100% native-verified** | Pure native Lao chat pairs (`messages` format) |
-| `sft_filtered` | `train` | {counts['sft_filtered']} | `CC-BY-4.0` | Automated QA | Cleaned Lao SFT derived from `AOYPSK/lao_pairs_final` (`CC-BY-4.0`; mid-syllable cutoffs, synthetic splits, and Thai creep removed) |
+| `sft_filtered` | `train` | {counts['sft_filtered']} | `CC-BY-4.0` | Automated Track-1 QA | Cleaned Lao SFT derived from `AOYPSK/lao_pairs_final` (`CC-BY-4.0`; 82-rule Thai-creep + translationese + mid-syllable filters) |
 
 ## Quick Usage
 
 ```python
 from datasets import load_dataset
 
-# Load Anti-Thai-Creep DPO preference pairs (48 native-verified pairs)
+# Load Anti-Thai-Creep DPO preference pairs ({counts['dpo']} native-verified pairs)
 dpo = load_dataset("pswong661/SounadaConcept", "dpo", split="train")
 
-# Load Gold LaoPure Evaluation Benchmark (36 native-verified items)
+# Load Gold LaoPure Evaluation Benchmark ({counts['benchmark']} native-verified items)
 bench = load_dataset("pswong661/SounadaConcept", "benchmark", split="test")
 
-# Load Cleaned SFT Chat Pairs
+# Load Cleaned SFT Chat Pairs ({counts['sft_filtered']} Track-1 cleaned rows)
 sft = load_dataset("pswong661/SounadaConcept", "sft_filtered", split="train")
 ```
 
-## Automated Quality & Native Lao Verification (v0.3)
+## Automated Quality & Native Lao Verification (v0.4)
 
-All splits were processed through the open-source **LaoPride / SounadaConcept** pipeline (`https://github.com/pswong661-eng/LaoPride`):
-- **100% Native Lao Verification on Core Splits:** All `{counts['dpo']}/{counts['dpo']}` **`dpo`**, `{counts['sft_native']}/{counts['sft_native']}` **`sft_native`**, and `{counts['benchmark']}/{counts['benchmark']}` **`benchmark`** rows have been reviewed and signed off by a native Lao speaker (`verified_by_native: true`, 0 Thai script chars, 0.0 Thai-creep score, 0 train/test prompt overlap).
-- **Filtered SFT (`sft_filtered`, 2,000 raw → {counts['sft_filtered']} kept):** Removed **663 synthetic continuation splits**, **215 mid-syllable Lao cutoffs**, **168 too-short rows**, and Thai-creep rows. Average Lao script ratio: **95.28%**.
-- **Gold Benchmark Self-Test:** **100% Pure-Lao Pass Rate**, **0.0% Thai-Creep Rate**.
+All splits were processed through the open-source **LaoPride / SounadaConcept** pipeline (`https://github.com/pswong661-eng/LaoPride`) using our **82-rule Anti-Thai-Creep watchlist** and **translationese filter**:
+- **100% Native Lao Verification on Core Splits:** All `{counts['dpo']}/{counts['dpo']}` **`dpo`**, `{counts['sft_native']}/{counts['sft_native']}` **`sft_native`**, and `{counts['benchmark']}/{counts['benchmark']}` **`benchmark`** rows have been reviewed and signed off by **Natty** (`verified_by_native: true`, 0 Thai script chars, 0.0 Thai-creep score, 0 train/test prompt overlap).
+- **Filtered SFT (`sft_filtered`, 5,000 raw → {counts['sft_filtered']} kept):** Removed **1,629 synthetic continuation splits**, **506 mid-syllable Lao cutoffs**, **414 too-short rows**, **35 Thai-creep rows**, and **15 MT-Alpaca translationese / broken-spacing rows**. Average Lao script ratio: **95.35%**, 0 Thai script chars.
+- **Gold Benchmark Self-Test ({counts['benchmark']} items):** **100% Pure-Lao Pass Rate**, **0.0% Thai-Creep Rate**.
 
 ## Pilot Fine-Tuning Proof (`sail/Sailor2-8B-Chat` on Google Colab)
 
@@ -214,7 +216,7 @@ Evaluated identically with `evaluation/run_frontier_leaderboard.py` and `evaluat
 
     manifest = {
         "dataset_name": "SounadaConcept",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "license": "CC-BY-4.0",
         "release_dir": str(RELEASE_DIR),
         "total_rows": sum(counts.values()),
